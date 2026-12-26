@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { sljedeciRok } from "@/components/landing/rok";
 
 const BRZI_PREDMETI = [
   {id:"hrv", name:"Hrvatski",   sym:"✍",  color:"#f87171"},
@@ -25,8 +26,8 @@ const PREVIEW_SADRZAJ = {
 
 export default function PlanUcenjaTeaser({ onPlanUcenja, onPlan }) {
   const [selPredmeti, setSelPredmeti] = useState(["hrv","mat"]);
-  const MATURA_DATE = new Date("2026-06-01");
-  const tjednaDoMature = Math.max(1, Math.ceil((MATURA_DATE - new Date()) / (1000*60*60*24*7)));
+  const rok = sljedeciRok();
+  const tjednaDoMature = Math.max(1, Math.ceil((rok?.dana ?? 0) / 7));
 
   const toggle = (id) => setSelPredmeti(p =>
     p.includes(id) ? (p.length > 1 ? p.filter(x => x !== id) : p) : [...p, id]
@@ -103,7 +104,7 @@ export default function PlanUcenjaTeaser({ onPlanUcenja, onPlan }) {
             <div style={{background:"var(--s1)",border:"1px solid var(--bdr)",borderRadius:16,overflow:"hidden"}}>
               <div style={{padding:"12px 18px",borderBottom:"1px solid var(--bdr)",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                 <div style={{fontSize:12,fontWeight:700,color:"var(--muted)",textTransform:"uppercase",letterSpacing:".07em"}}>📅 Tjedni plan — preview</div>
-                <div style={{fontSize:11,color:"var(--muted)"}}>{tjednaDoMature} tjedana do mature</div>
+                <div style={{fontSize:11,color:"var(--muted)"}}>{rok ? `Tjedana do mature: ${tjednaDoMature}` : ""}</div>
               </div>
 
               <div style={{padding:"8px 0"}}>
@@ -136,7 +137,7 @@ export default function PlanUcenjaTeaser({ onPlanUcenja, onPlan }) {
                   ))}
                   <div style={{position:"absolute",inset:0,background:"linear-gradient(to bottom,rgba(7,9,15,.1),rgba(7,9,15,.97))",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-end",paddingBottom:20}}>
                     <div style={{fontSize:22,marginBottom:8}}>🔒</div>
-                    <div style={{fontSize:13,fontWeight:700,color:"var(--text)",marginBottom:4}}>+ još {Math.max(0,tjednaDoMature-3)} tjedana</div>
+                    <div style={{fontSize:13,fontWeight:700,color:"var(--text)",marginBottom:4}}>{rok ? `+ još tjedana: ${Math.max(0,tjednaDoMature-3)}` : "Cijeli plan"}</div>
                     <button onClick={onPlanUcenja} className="btn bp btn-sm">
                       Otključaj puni plan →
                     </button>

@@ -1,31 +1,30 @@
 "use client";
 import { useState, useEffect } from "react";
-import { MATURA_DATE } from "@/lib/dashboard/helpers";
+import { sljedeciRok } from "@/components/landing/rok";
 
 export default function HeroCountdown() {
-  const [daysLeft, setDaysLeft] = useState(null);
+  const [rok, setRok] = useState(null);
 
   useEffect(() => {
-    function calc() {
-      const diff = Math.ceil((MATURA_DATE - new Date()) / 864e5);
-      setDaysLeft(Math.max(0, diff));
-    }
+    const calc = () => setRok(sljedeciRok());
     calc();
     const t = setInterval(calc, 60000);
     return () => clearInterval(t);
   }, []);
 
-  if (daysLeft === null) return null;
+  if (rok === null) return null;
 
-  const color = daysLeft > 90 ? "var(--teal)" : daysLeft > 30 ? "var(--gold)" : "#f87171";
+  const color = rok.dana > 90 ? "var(--teal)" : rok.dana > 30 ? "var(--gold)" : "#f87171";
 
   return (
     <div className="hero-countdown" style={{display:"inline-flex",alignItems:"center",gap:10,padding:"8px 16px",borderRadius:99,background:`${color}12`,border:`1px solid ${color}33`,marginBottom:16}}>
-      <span style={{fontFamily:"var(--fh)",fontSize:22,fontWeight:900,color,lineHeight:1}}>
-        {daysLeft}
-      </span>
+      {rok.dana > 0 && (
+        <span style={{fontFamily:"var(--fh)",fontSize:22,fontWeight:900,color,lineHeight:1}}>
+          {rok.dana}
+        </span>
+      )}
       <span style={{fontSize:12,color:"var(--muted)"}}>
-        dana do mature &middot; ljetni rok {MATURA_DATE.getFullYear()}.
+        {rok.dana > 0 ? "dana do mature" : "Ispiti su u tijeku"} &middot; {rok.naziv} {rok.godina}.
       </span>
     </div>
   );
