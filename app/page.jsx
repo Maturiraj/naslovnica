@@ -142,7 +142,7 @@ export default function Page() {
         onPrijemni={() => (window.location.href = "/prijemni")}
         onKalkulator={() => (window.location.href = "/kalkulator")}
         onTermini={() => (window.location.href = "/termini")}
-        onStartTrial={() => (window.location.href = "/discere")}
+        onStartTrial={() => (window.location.href = "/discere/gost")}
       />
 
       <KakoFunkcionira />

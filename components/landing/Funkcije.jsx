@@ -11,7 +11,7 @@ export default function Funkcije() {
           <div className="eye" style={{marginBottom:11}}>Funkcije</div>
           <h2 className="d2">Pet alata. Jedna pretplata.</h2>
           <p style={{color:"var(--muted)",fontSize:15,marginTop:14,maxWidth:480,margin:"14px auto 0",lineHeight:1.75}}>
-            Skripte i Discere ispiti s timerom besplatni za sve prijavljene. Objašnjenja, dodatni zadaci i plan uz pretplatu — od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
+            Sve skripte i Discere ispiti uz besplatni račun. Razrada i objašnjenja uz pretplatu — od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export default function Funkcije() {
             </div>
             <div style={{fontWeight:700,fontSize:17,marginBottom:8}}>Skripte za sve predmete</div>
             <p style={{fontSize:13,color:"var(--muted)",lineHeight:1.75,marginBottom:22}}>
-              24 predmeta, po razinama. Matematika A/B, Hrvatski, Engleski, Fizika, Kemija, Biologija... Bez registracije, odmah.
+              24 predmeta, po razinama. Matematika A/B, Hrvatski, Engleski, Fizika, Kemija, Biologija... U cijelosti uz besplatni račun.
             </p>
             <div style={{display:"flex",flexWrap:"wrap",gap:5,paddingBottom:24}}>
               {["📐 Mat A","📐 Mat B","📝 Hrvatski","🌍 Engleski","⚗️ Kemija","🔬 Biologija","🌏 Geografija","📜 Povijest"].map(s => (
@@ -52,7 +52,7 @@ export default function Funkcije() {
             </div>
             <div style={{fontWeight:700,fontSize:17,marginBottom:8}}>Discere — arhiva matura</div>
             <p style={{fontSize:13,color:"var(--muted)",lineHeight:1.75,marginBottom:20}}>
-              Svi zadaci s državnih matura od 2010. do danas. Izvorna pitanja i službeni odgovori (nakon predaje) besplatni su za prijavljene, a objašnjenja i dodatni zadaci dolaze uz Standard.
+              Svi zadaci s državnih matura od 2010. do danas. Izvorna pitanja i službeni odgovori (nakon predaje) besplatni su za prijavljene, a razrada i objašnjenja dolaze uz Standard.
             </p>
             <div style={{display:"flex",gap:16}}>
               {[["24","predmeta"],["2010","–2026"]].map(([n,l]) => (

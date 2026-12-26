@@ -31,7 +31,7 @@ export default function CTA({ onSkripte, onPlan }) {
                 </span>
               </h2>
               <p style={{color:"var(--muted)",fontSize:15,lineHeight:1.78,maxWidth:440,marginBottom:28}}>
-                Skripte su besplatne za sve. Objašnjenja, dodatni zadaci i plan od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
+                Sve skripte uz besplatni račun. Razrada ispita i objašnjenja od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
               </p>
               <div style={{display:"flex",flexWrap:"wrap",gap:16}}>
                 {[["✓","Otkaži kad hoćeš"],["✓","GDPR zaštita"],["✓","HR + BiH podrška"],["✓","Pristup odmah"]].map(([ic,t]) => (
@@ -47,7 +47,7 @@ export default function CTA({ onSkripte, onPlan }) {
               <div style={{fontFamily:"var(--fh)",fontSize:14,fontWeight:700,marginBottom:4,color:"var(--muted)",textTransform:"uppercase",letterSpacing:".06em"}}>Počni s</div>
               <div style={{fontFamily:"var(--fh)",fontSize:36,fontWeight:900,lineHeight:1,marginBottom:4}}>Besplatno</div>
               <div style={{fontSize:13,color:"var(--muted)",marginBottom:24,lineHeight:1.6}}>
-                Skripte za sva 24 predmeta, odmah, bez registracije.
+                Sve skripte za 24 predmeta uz besplatni račun.
               </div>
               <button className="btn bg btn-lg" onClick={onSkripte} style={{width:"100%",justifyContent:"center",marginBottom:10}}>
                 📖 Otvori skripte
