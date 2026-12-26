@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import HeroCountdown from "@/components/landing/HeroCountdown";
 import Footer from "@/components/layout/Footer";
+import { useClientState } from "@/lib/hooks/useClientState";
 import Hero from "@/components/landing/Hero";
 import KakoFunkcionira from "@/components/landing/KakoFunkcionira";
 import Funkcije from "@/components/landing/Funkcije";
@@ -47,21 +48,18 @@ function clearIntroRequest() {
 export default function Page() {
   const [introRequested, setIntroRequested] = useState(false);
   const [IntroScreen, setIntroScreen] = useState(null);
-  const [trial, setTrial] = useState("initial");
+  const [trial, setTrial] = useClientState(() => readPreference(TRIAL_DISMISSED) ? "dismissed" : "banner", "initial");
   const trialDismissed = trial === "dismissed";
+  const trialOffered = trial === "banner" || trial === "popup";
   const showIntro = introRequested && IntroScreen !== null;
 
   useEffect(() => {
-    if (readPreference(TRIAL_DISMISSED)) {
-      setTrial("dismissed");
-      return;
-    }
-    setTrial("banner");
+    if (!trialOffered) return;
     const timer = window.setTimeout(() => {
       setTrial(current => current === "banner" ? "popup" : current);
     }, 30000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [trialOffered, setTrial]);
 
   function trialDismiss() {
     setTrial("dismissed");
@@ -164,7 +162,7 @@ export default function Page() {
         <TrialPopup onStart={startTrial} onDismiss={trialDismiss} />
       )}
 
-      {(trial === "banner" || trial === "popup") && (
+      {trialOffered && (
         <TrialBanner onStart={startTrial} onDismiss={trialDismiss} />
       )}
 
