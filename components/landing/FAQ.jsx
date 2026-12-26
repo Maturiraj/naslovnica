@@ -60,7 +60,7 @@ export default function FAQ() {
           <div style={{fontSize:22}}>💬</div>
           <div style={{flex:1}}>
             <div style={{fontWeight:700,fontSize:14,marginBottom:2}}>Još uvijek imaš pitanje?</div>
-            <div style={{fontSize:13,color:"var(--muted)"}}>Odgovaramo u roku od 24h · Instagram @maturiraj.hr · kontakt@maturiraj.hr</div>
+            <div style={{fontSize:13,color:"var(--muted)"}}>Piši nam na kontakt@maturiraj.hr</div>
           </div>
           <button className="btn bp btn-sm" onClick={() => window.open("mailto:kontakt@maturiraj.hr")}>
             Kontaktiraj nas →
