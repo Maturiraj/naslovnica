@@ -28,7 +28,7 @@ const PLANS = [
     cta:"Otvori skripte →", ctaCls:"bg",
     tagline:"Bez računa ili uz besplatni račun.",
     feats:[
-      {ok:true,  t:"Bez računa: prva stranica skripte svakog predmeta"},
+      {ok:true,  t:"Bez računa: cijelo prvo poglavlje skripte svakog predmeta"},
       {ok:true,  t:"Bez računa: jedan ispit po predmetu (najnoviji ljetni rok)"},
       {ok:true,  t:`Uz račun: sve skripte za ${SUBJECTS.length} predmeta u cijelosti`},
       {ok:true,  t:"Uz račun: svi službeni ispiti uz ocjenu i službene odgovore"},

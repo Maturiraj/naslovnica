@@ -4,7 +4,7 @@ const KORACI = [
   {
     n:"01", col:"var(--green)", borderCol:"rgba(62,207,110,.35)", bgCol:"rgba(62,207,110,.08)",
     badge:"b-green", bl:"Besplatno · uvijek", ic:"📖", t:"Otvori skripte",
-    d:"Prvu stranicu svake skripte otvaraš bez računa, a sve skripte uz besplatni račun.",
+    d:"Prvo poglavlje svake skripte otvaraš bez računa, a sve skripte uz besplatni račun.",
   },
   {
     n:"02", col:"var(--orange)", borderCol:"rgba(255,107,43,.35)", bgCol:"rgba(255,107,43,.07)",
