@@ -10,19 +10,30 @@ import { getPrice } from "@/lib/billing/plans";
 const STANDARD = getPrice("starter");
 const PRO = getPrice("pro");
 const PRO_GOD = getPrice("pro", "yearly");
+// null dok modul pretplate ne ponudi godišnji Standard.
+const STANDARD_GOD = getPrice("starter", "yearly");
+
+const SAVINGS = [STANDARD_GOD, PRO_GOD].map(price => price?.savingsPercent ?? 0).filter(Boolean);
+const SAVINGS_BADGE = SAVINGS.length === 0 ? null
+  : `${new Set(SAVINGS).size > 1 ? "do " : ""}−${Math.max(...SAVINGS)}%`;
+const YEARLY_PLANS = STANDARD_GOD ? "za Standard i Pro" : "samo za Pro";
+
+function uvjetiGodisnje(price) {
+  const usteda = price.savingsPercent > 0 ? ` · ušteda ${price.savingsPercent}%` : "";
+  return `${price.total} € odjednom, obnavlja se svake godine${usteda}`;
+}
 
 // Align with /api/checkout allowlist: starter | pro | pro_god.
 // 3mj / 6mj / Starter-god are NOT purchasable — do not offer them.
 const BILLING_OPTIONS = [
   { id:"mj",  label:"Mjesečno", badge:null,   desc:"naplata svaki mjesec" },
-  { id:"god", label:"Godišnje", badge:PRO_GOD.savingsPercent > 0 ? `−${PRO_GOD.savingsPercent}%` : null, desc:"godišnja pretplata · samo Pro (pro_god)" },
+  { id:"god", label:"Godišnje", badge:SAVINGS_BADGE, desc:`godišnja pretplata · ${YEARLY_PLANS}` },
 ];
 
 const PLANS = [
   {
     id:"free", name:"Besplatno", tag:null,
     prices:{ mj:"0", god:"0" },
-    totals:{ mj:null, god:null },
     per:"zauvijek",
     accent:"var(--green)", accentD:"var(--green-d)", accentBdr:"rgba(62,207,110,.22)",
     cta:"Otvori skripte →", ctaCls:"bg",
@@ -42,15 +53,14 @@ const PLANS = [
   },
   {
     id:"starter", name:"Standard", tag:null,
-    prices:{ mj:STANDARD.perMonth, god:STANDARD.perMonth },
-    totals:{ mj:null, god:null },
+    prices:{ mj:STANDARD.perMonth, god:(STANDARD_GOD ?? STANDARD).perMonth },
+    yearly:STANDARD_GOD,
     per:"/mj",
     accent:"var(--orange)", accentD:"rgba(255,107,43,.08)", accentBdr:"rgba(255,107,43,.22)",
     ctaLive:"Počni sa Standardom",
     ctaSoon:"Standard · uskoro",
     ctaCls:"bs",
     tagline:"Svi predmeti.",
-    monthlyOnly:true,
     feats:[
       {ok:true,  t:"Sve iz Besplatnog"},
       {ok:true,  t:"Razrada ispita i objašnjenja za sve predmete"},
@@ -67,7 +77,7 @@ const PLANS = [
   {
     id:"pro", name:"Pro", tag:"Najpopularnije",
     prices:{ mj:PRO.perMonth, god:PRO_GOD.perMonth },
-    totals:{ mj:null, god:PRO_GOD.total },
+    yearly:PRO_GOD,
     per:"/mj",
     hi:true,
     accent:"var(--blue)", accentD:"var(--blue-d)", accentBdr:"rgba(75,123,255,.35)",
@@ -139,13 +149,13 @@ export default function Cijene({ onSkripte, onPlan }) {
         <div className="pgrid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:14,maxWidth:900,margin:"0 auto 48px"}}>
           {PLANS.map(p => {
             const price = p.prices[billing];
-            const total = p.totals[billing];
+            const yearly = billing === "god" ? p.yearly : null;
             const ctaLabel = p.id === "free"
               ? p.cta
               : (CHECKOUT_UI_LIVE ? p.ctaLive : p.ctaSoon);
             const click = p.id === "free"
               ? onSkripte
-              : () => onPlan?.(p.monthlyOnly ? "mj" : billing);
+              : () => onPlan?.(billing);
 
             return (
               <div key={p.id} className={`price-card${p.hi ? " hi" : ""}${p.id === "starter" ? " std" : ""}`}
@@ -179,22 +189,13 @@ export default function Cijene({ onSkripte, onPlan }) {
 
                     {p.id !== "free" && (
                       <div style={{marginTop:6,display:"flex",flexDirection:"column",gap:3}}>
-                        {p.monthlyOnly && billing === "god" && (
-                          <div style={{fontSize:12,color:"var(--orange)"}}>
-                            Standard je samo mjesečno (nema starter-god u checkoutu)
+                        {yearly ? (
+                          <div style={{fontSize:12,color:"var(--muted)"}}>{uvjetiGodisnje(yearly)}</div>
+                        ) : (
+                          <div style={{fontSize:11,color:"var(--muted)",opacity:.7}}>
+                            {billing === "god" ? "samo mjesečna naplata" : "naplata svaki mjesec"}
                           </div>
                         )}
-                        {total && (
-                          <div style={{fontSize:12,color:"var(--muted)"}}>
-                            Ukupno: <strong style={{color:"var(--text)"}}>{total}€</strong>
-                            {billing === "god" && p.id === "pro" && (
-                              <span style={{marginLeft:6,color:"var(--green)",fontWeight:700}}>← Pro godišnje</span>
-                            )}
-                          </div>
-                        )}
-                        <div style={{fontSize:11,color:"var(--muted)",opacity:.7}}>
-                          {p.monthlyOnly ? "naplata svaki mjesec" : currentOption.desc}
-                        </div>
                       </div>
                     )}
                   </div>
