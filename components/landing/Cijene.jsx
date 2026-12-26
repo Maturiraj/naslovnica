@@ -26,14 +26,16 @@ const PLANS = [
     per:"zauvijek",
     accent:"var(--green)", accentD:"var(--green-d)", accentBdr:"rgba(62,207,110,.22)",
     cta:"Otvori skripte →", ctaCls:"bg",
-    tagline:"Nema registracije.",
+    tagline:"Bez računa ili uz besplatni račun.",
     feats:[
-      {ok:true,  t:`Skripte za svih ${SUBJECTS.length} predmeta`},
-      {ok:true,  t:"Viša i osnovna razina"},
-      {ok:true,  t:"Dostupno odmah, bez prijave"},
-      {ok:true,  t:"Discere ispiti s timerom (uz prijavu)"},
-      {ok:true,  t:"Službeni odgovori nakon predaje"},
-      {ok:false, t:"Objašnjenja zadataka"},
+      {ok:true,  t:"Bez računa: prva stranica skripte svakog predmeta"},
+      {ok:true,  t:"Bez računa: jedan ispit po predmetu (najnoviji ljetni rok)"},
+      {ok:true,  t:`Uz račun: sve skripte za ${SUBJECTS.length} predmeta u cijelosti`},
+      {ok:true,  t:"Uz račun: svi službeni ispiti uz ocjenu i službene odgovore"},
+      {ok:true,  t:"Uz račun: prva 3 pitanja vježbanja"},
+      {ok:true,  t:"Uz račun: jedna runda igre dnevno"},
+      {ok:true,  t:"Uz račun: prag za jedan studij"},
+      {ok:false, t:"Razrada ispita i objašnjenja"},
       {ok:false, t:"AI Profesor"},
       {ok:false, t:"Roditeljski uvid"},
     ],
@@ -51,12 +53,14 @@ const PLANS = [
     monthlyOnly:true,
     feats:[
       {ok:true,  t:"Sve iz Besplatnog"},
-      {ok:true,  t:"Discere — svi predmeti"},
-      {ok:true,  t:"Objašnjenja zadataka"},
-      {ok:true,  t:"Dodatni zadaci"},
-      {ok:true,  t:"Plan učenja"},
-      {ok:false, t:"Statistika i praćenje napretka"},
-      {ok:false, t:"AI Profesor razgovorni chat"},
+      {ok:true,  t:"Razrada ispita i objašnjenja za sve predmete"},
+      {ok:true,  t:"Puno vježbanje"},
+      {ok:true,  t:"Spremanje plana učenja"},
+      {ok:true,  t:"Praćenje napretka"},
+      {ok:true,  t:"Kalkulator i prijemni izračun za sve studije"},
+      {ok:true,  t:"Usporedba studija"},
+      {ok:true,  t:"Popis gradiva"},
+      {ok:false, t:"AI Profesor i AI funkcije"},
       {ok:false, t:"Roditeljski uvid"},
     ],
   },
@@ -73,12 +77,12 @@ const PLANS = [
     tagline:"Kompletna priprema.",
     feats:[
       {ok:true, t:"Sve iz Standarda"},
-      {ok:true, t:"Prijemni ispiti"},
-      {ok:true, t:"Statistika i praćenje napretka"},
-      {ok:true, t:"AI Profesor 24/7 — razgovorni chat"},
+      {ok:true, t:"AI Profesor i AI funkcije"},
+      {ok:true, t:"Prilagodljivi plan učenja"},
+      {ok:true, t:"Priprema za prijemni"},
+      {ok:true, t:"Napredna statistika"},
+      {ok:true, t:"Atlas"},
       {ok:true, t:"Roditeljski uvid"},
-      {ok:true, t:"Personalizirani plan učenja (AI + adaptivni)"},
-      {ok:true, t:"Prioritetna podrška"},
     ],
   },
 ];
@@ -98,7 +102,7 @@ export default function Cijene({ onSkripte, onPlan }) {
             <span className="g-blue">Nadogradi kad si spreman.</span>
           </h2>
           <p style={{color:"var(--muted)",fontSize:15,maxWidth:440,margin:"0 auto 28px",lineHeight:1.78}}>
-            Skripte su <strong style={{color:"var(--green)"}}>uvijek besplatne</strong> za sve, a Discere ispiti s timerom besplatni su uz prijavu. Objašnjenja, dodatni zadaci i plan dolaze uz Standard, statistika i AI uz Pro.
+            Uz <strong style={{color:"var(--green)"}}>besplatni račun</strong> otvaraš sve skripte i službene ispite. Razrada ispita i objašnjenja dolaze uz Standard, a AI Profesor uz Pro.
           </p>
 
           {!CHECKOUT_UI_LIVE && (
@@ -244,7 +248,7 @@ export default function Cijene({ onSkripte, onPlan }) {
                 Discere ispiti s timerom besplatni su za sve prijavljene
               </div>
               <div style={{fontSize:12,color:"var(--muted)"}}>
-                Objašnjenja, dodatni zadaci i plan dolaze uz Standard, statistika i AI uz Pro · arhiva svih zadataka s državnih matura 2010.–2026. · zasebna aplikacija na discere.app
+                Razrada ispita i objašnjenja dolaze uz Standard, AI i napredna statistika uz Pro · arhiva svih zadataka s državnih matura 2010.–2026. · zasebna aplikacija na discere.app
               </div>
             </div>
             <button className="btn bo btn-sm" onClick={() => onPlan?.(billing)} style={{flexShrink:0}}>

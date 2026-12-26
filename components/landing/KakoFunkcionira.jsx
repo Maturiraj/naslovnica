@@ -4,12 +4,12 @@ const KORACI = [
   {
     n:"01", col:"var(--green)", borderCol:"rgba(62,207,110,.35)", bgCol:"rgba(62,207,110,.08)",
     badge:"b-green", bl:"Besplatno · uvijek", ic:"📖", t:"Otvori skripte",
-    d:"Bez registracije, bez plaćanja. Skripte za sve predmete mature po razinama — odmah dostupne svima.",
+    d:"Prvu stranicu svake skripte otvaraš bez računa, a sve skripte uz besplatni račun.",
   },
   {
     n:"02", col:"var(--orange)", borderCol:"rgba(255,107,43,.35)", bgCol:"rgba(255,107,43,.07)",
     badge:"b-gold", bl:"Ispiti besplatni uz prijavu", ic:"⭐", t:"Pristup Discere",
-    d:"Prijavi se i radi prave ispite s timerom besplatno. Objašnjenja i dodatni zadaci dolaze uz Standard, statistika uz Pro.",
+    d:"Prijavi se i radi prave ispite s timerom besplatno. Razrada i objašnjenja dolaze uz Standard, napredna statistika uz Pro.",
   },
   {
     n:"03", col:"var(--blue)", borderCol:"rgba(75,123,255,.35)", bgCol:"rgba(75,123,255,.08)",

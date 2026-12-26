@@ -41,7 +41,7 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
 
             <p className="up" style={{animationDelay:".13s",fontSize:17,lineHeight:1.82,color:"var(--muted)",marginBottom:32,maxWidth:480}}>
               Besplatne skripte za sve predmete mature i{" "}
-              <strong style={{color:"var(--gold)"}}>Discere</strong> ispiti s timerom, besplatni uz prijavu. Objašnjenja, dodatni zadaci i plan uz Standard; statistika i AI uz Pro.
+              <strong style={{color:"var(--gold)"}}>Discere</strong> ispiti s timerom, besplatni uz prijavu. Razrada i objašnjenja uz Standard; AI i napredna statistika uz Pro.
             </p>
 
             <div className="up" style={{animationDelay:".2s",display:"flex",gap:10,flexWrap:"wrap",marginBottom:14}}>
