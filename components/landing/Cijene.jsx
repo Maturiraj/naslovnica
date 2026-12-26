@@ -212,7 +212,7 @@ export default function Cijene({ onSkripte, onPlan }) {
         </div>
 
         <div style={{maxWidth:900,margin:"0 auto"}}>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:11,marginBottom:28}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:11,marginBottom:28}}>
             {[
               {ic:"🔒", t:"Sigurno plaćanje",  d: CHECKOUT_UI_LIVE ? "Stripe · SSL enkripcija · GDPR" : "Stripe spreman · naplata uskoro"},
               {ic:"↩",  t:"Otkaži bilo kada",  d:"Bez ugovora, bez skrivenih naknada"},

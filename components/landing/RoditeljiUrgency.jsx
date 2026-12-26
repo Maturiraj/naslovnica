@@ -16,7 +16,7 @@ export default function RoditeljiUrgency({ onRoditelji, onPlan, onSkripte }) {
 
         {/* ── RODITELJSKA SEKCIJA ── */}
         <div className="reveal reveal-up" style={{marginBottom:80}}>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:48,alignItems:"center"}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,320px),1fr))",gap:48,alignItems:"center"}}>
 
             {/* Lijevo */}
             <div>

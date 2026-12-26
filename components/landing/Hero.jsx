@@ -138,7 +138,7 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
         </div>
 
         {/* Stats traka */}
-        <div className="up" style={{animationDelay:".42s",display:"flex",justifyContent:"center",paddingTop:48,marginTop:48,borderTop:"1px solid var(--bdr)"}}>
+        <div className="up" style={{animationDelay:".42s",display:"flex",flexWrap:"wrap",rowGap:20,justifyContent:"center",paddingTop:48,marginTop:48,borderTop:"1px solid var(--bdr)"}}>
           {[
             {n:`${SUBJECTS.length}`, l:"predmeta mature",       ico:"📚"},
             {n:"100+",               l:"studija u kalkulatoru", ico:"🎯"},
