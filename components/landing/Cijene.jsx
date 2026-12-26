@@ -27,7 +27,7 @@ const PLANS = [
       {ok:true,  t:"Viša i osnovna razina"},
       {ok:true,  t:"Dostupno odmah, bez prijave"},
       {ok:true,  t:"Discere ispiti s timerom (uz prijavu)"},
-      {ok:false, t:"Pregled odgovora i obrazloženja"},
+      {ok:false, t:"Objašnjenja zadataka"},
       {ok:false, t:"AI Profesor"},
       {ok:false, t:"Roditeljski uvid"},
     ],
@@ -41,13 +41,15 @@ const PLANS = [
     ctaLive:"Počni sa Standardom",
     ctaSoon:"Standard · uskoro",
     ctaCls:"bs",
-    tagline:"Za jedan predmet.",
+    tagline:"Svi predmeti.",
     monthlyOnly:true,
     feats:[
       {ok:true,  t:"Sve iz Besplatnog"},
-      {ok:true,  t:"Discere — 3 predmeta po izboru"},
-      {ok:true,  t:"AI objašnjenja uz zadatke"},
-      {ok:true,  t:"Praćenje napretka"},
+      {ok:true,  t:"Discere — svi predmeti"},
+      {ok:true,  t:"Objašnjenja zadataka"},
+      {ok:true,  t:"Dodatni zadaci"},
+      {ok:true,  t:"Plan učenja"},
+      {ok:false, t:"Statistika i praćenje napretka"},
       {ok:false, t:"AI Profesor razgovorni chat"},
       {ok:false, t:"Roditeljski uvid"},
     ],
@@ -65,7 +67,8 @@ const PLANS = [
     tagline:"Kompletna priprema.",
     feats:[
       {ok:true, t:"Sve iz Standarda"},
-      {ok:true, t:"Discere — svi predmeti + prijemni"},
+      {ok:true, t:"Prijemni ispiti"},
+      {ok:true, t:"Statistika i praćenje napretka"},
       {ok:true, t:"AI Profesor 24/7 — razgovorni chat"},
       {ok:true, t:"Roditeljski uvid"},
       {ok:true, t:"Personalizirani plan učenja (AI + adaptivni)"},
@@ -89,7 +92,7 @@ export default function Cijene({ onSkripte, onPlan }) {
             <span className="g-blue">Nadogradi kad si spreman.</span>
           </h2>
           <p style={{color:"var(--muted)",fontSize:15,maxWidth:440,margin:"0 auto 28px",lineHeight:1.78}}>
-            Skripte su <strong style={{color:"var(--green)"}}>uvijek besplatne</strong> za sve, a Discere ispiti s timerom besplatni su uz prijavu. Razrada odgovora i AI dolaze uz Standard — otkaži bilo kada.
+            Skripte su <strong style={{color:"var(--green)"}}>uvijek besplatne</strong> za sve, a Discere ispiti s timerom besplatni su uz prijavu. Objašnjenja, dodatni zadaci i plan dolaze uz Standard, statistika i AI uz Pro.
           </p>
 
           {!CHECKOUT_UI_LIVE && (
@@ -235,7 +238,7 @@ export default function Cijene({ onSkripte, onPlan }) {
                 Discere ispiti s timerom besplatni su za sve prijavljene
               </div>
               <div style={{fontSize:12,color:"var(--muted)"}}>
-                Pregled odgovora, obrazloženja i analiza po temama dolaze uz Standard · arhiva svih zadataka s državnih matura 2010.–2026. · zasebna aplikacija na discere.app
+                Objašnjenja, dodatni zadaci i plan dolaze uz Standard, statistika i AI uz Pro · arhiva svih zadataka s državnih matura 2010.–2026. · zasebna aplikacija na discere.app
               </div>
             </div>
             <button className="btn bo btn-sm" onClick={() => onPlan?.(billing)} style={{flexShrink:0}}>

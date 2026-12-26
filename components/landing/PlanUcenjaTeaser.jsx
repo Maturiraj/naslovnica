@@ -59,7 +59,7 @@ export default function PlanUcenjaTeaser({ onPlanUcenja, onPlan }) {
 
           {/* Lijevo — tekst */}
           <div className="reveal reveal-up">
-            <div className="eye" style={{marginBottom:10}}>Pro feature</div>
+            <div className="eye" style={{marginBottom:10}}>Standard i Pro</div>
             <h2 className="d3" style={{marginBottom:14}}>Tvoj osobni<br/><span className="g-blue">plan učenja</span></h2>
             <p style={{color:"var(--muted)",fontSize:15,lineHeight:1.82,marginBottom:24}}>
               Odaberi predmete, unesi koliko vremena imaš — i dobiješ konkretan tjedni raspored do mature. Uz Pro plan, AI prilagođava plan tvojim snagama i slabostima.

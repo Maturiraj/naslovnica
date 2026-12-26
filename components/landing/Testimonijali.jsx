@@ -3,7 +3,7 @@
 const STAVKE = [
   { ic:"📖", naslov:"Skripte", opis:"Gradivo po predmetima i razinama. Besplatno i bez registracije." },
   { ic:"⭐", naslov:"Discere ispiti", opis:"Zadaci s državnih matura uz timer. Besplatno uz prijavu." },
-  { ic:"🔎", naslov:"Razrada rezultata", opis:"Pregled odgovora, obrazloženja i analiza po temama uz Standard." },
+  { ic:"🔎", naslov:"Objašnjenja i plan", opis:"Objašnjenja, dodatni zadaci i plan učenja uz Standard. Statistika i AI uz Pro." },
   { ic:"🎯", naslov:"Kalkulator bodova", opis:"Upiši rezultate i usporedi ih s bodovima za studije." },
 ];
 
