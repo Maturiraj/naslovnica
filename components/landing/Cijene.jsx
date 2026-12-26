@@ -32,6 +32,7 @@ const PLANS = [
       {ok:true,  t:"Viša i osnovna razina"},
       {ok:true,  t:"Dostupno odmah, bez prijave"},
       {ok:true,  t:"Discere ispiti s timerom (uz prijavu)"},
+      {ok:true,  t:"Službeni odgovori nakon predaje"},
       {ok:false, t:"Objašnjenja zadataka"},
       {ok:false, t:"AI Profesor"},
       {ok:false, t:"Roditeljski uvid"},

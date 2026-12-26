@@ -51,7 +51,7 @@ export default function Funkcije() {
             </div>
             <div style={{fontWeight:700,fontSize:17,marginBottom:8}}>Discere — arhiva matura</div>
             <p style={{fontSize:13,color:"var(--muted)",lineHeight:1.75,marginBottom:20}}>
-              Svi zadaci s državnih matura od 2010. do danas. Ispiti s timerom besplatni su za prijavljene, a objašnjenja i dodatni zadaci dolaze uz Standard.
+              Svi zadaci s državnih matura od 2010. do danas. Izvorna pitanja i službeni odgovori (nakon predaje) besplatni su za prijavljene, a objašnjenja i dodatni zadaci dolaze uz Standard.
             </p>
             <div style={{display:"flex",gap:16}}>
               {[["24","predmeta"],["2010","–2026"]].map(([n,l]) => (
