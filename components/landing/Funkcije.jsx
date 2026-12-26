@@ -1,4 +1,5 @@
 "use client";
+import { PLANS } from "@/lib/billing/plans";
 import AIBentoChat from "@/components/widgets/AIBentoChat";
 
 export default function Funkcije() {
@@ -10,7 +11,7 @@ export default function Funkcije() {
           <div className="eye" style={{marginBottom:11}}>Funkcije</div>
           <h2 className="d2">Pet alata. Jedna pretplata.</h2>
           <p style={{color:"var(--muted)",fontSize:15,marginTop:14,maxWidth:480,margin:"14px auto 0",lineHeight:1.75}}>
-            Skripte i Discere ispiti s timerom besplatni za sve prijavljene. Razrada rezultata, AI profesor i prijemni uz pretplatu — od <strong style={{color:"var(--text)"}}>9,99 €/mj</strong>.
+            Skripte i Discere ispiti s timerom besplatni za sve prijavljene. Razrada rezultata, AI profesor i priprema za prijemni uz Pro — od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
           </p>
         </div>
 
