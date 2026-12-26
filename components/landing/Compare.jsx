@@ -40,11 +40,11 @@ export default function Compare({ onPlan }) {
             <div style={{display:"flex",flexDirection:"column",gap:7,position:"relative"}}>
               {[
                 {t:"Besplatne skripte",        sub:"24 predmeta · odmah · bez registracije", c:"var(--green)", ic:"📖", hi:false},
-                {t:"Discere arhiva 2010.–2026.",sub:"Svi zadaci, riješeni odgovori, filtri",  c:"var(--gold)",  ic:"⭐", hi:false},
+                {t:"Discere arhiva 2010.–2026.",sub:"Zadaci s državnih matura po godinama i temama",  c:"var(--gold)",  ic:"⭐", hi:false},
                 {t:"AI Profesor 24/7",          sub:"Pitanja o gradivu na hrvatskom · Pro plan",           c:"var(--blue)",  ic:"🤖", hi:true},
                 {t:"Prijemni ispiti",           sub:"MEF, FER, Pravni, AFZ, EFZG, SFZG",     c:"#fb923c",      ic:"🏛", hi:false},
                 {t:"Roditeljski uvid",     sub:"Napredak u realnom vremenu",             c:"#a78bfa",      ic:"📊", hi:false},
-                {t:"Praćenje po temama",        sub:"Vidi točno gdje si najslabiji",          c:"var(--teal)",  ic:"🎯", hi:false},
+                {t:"Praćenje po temama",        sub:"Statistika po temama · Pro plan",          c:"var(--teal)",  ic:"🎯", hi:false},
                 {t:"Dostupno 24/7, svuda",      sub:"Zagreb, Split, Sarajevo, EU — svejedno", c:"var(--teal)", ic:"🌐", hi:false},
               ].map(({t,sub,c,ic,hi},i) => (
                 <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 11px",borderRadius:11,
