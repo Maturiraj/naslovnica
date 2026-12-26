@@ -28,10 +28,10 @@ export default function KakoFunkcionira() {
           <h2 className="d2">Počni besplatno, nadogradi kad trebaš</h2>
         </div>
 
-        <div style={{display:"flex",alignItems:"flex-start",gap:0,position:"relative"}}>
+        <div style={{display:"flex",flexWrap:"wrap",alignItems:"flex-start",gap:"40px 0",position:"relative"}}>
           {KORACI.map((s, i) => (
             <div key={i} className="reveal reveal-up"
-              style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",position:"relative",padding:"0 24px"}}>
+              style={{flex:"1 1 240px",display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",position:"relative",padding:"0 24px"}}>
 
               {/* Connector linija između koraka */}
               {i < 2 && (

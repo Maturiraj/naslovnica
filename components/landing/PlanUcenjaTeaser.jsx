@@ -55,7 +55,7 @@ export default function PlanUcenjaTeaser({ onPlanUcenja, onPlan }) {
       <div style={{position:"absolute",bottom:"10%",left:"-3%",width:350,height:350,background:"radial-gradient(circle,rgba(75,123,255,.06),transparent 65%)",pointerEvents:"none"}}/>
 
       <div className="wrap" style={{position:"relative",zIndex:1}}>
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:52,alignItems:"start"}}>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,320px),1fr))",gap:52,alignItems:"start"}}>
 
           {/* Lijevo — tekst */}
           <div className="reveal reveal-up">
