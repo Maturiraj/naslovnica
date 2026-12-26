@@ -1,7 +1,6 @@
 "use client";
 import { useHydrated } from "@/lib/hooks/useHydrated";
 import { SUBJECTS } from "@/lib/data/subjects";
-import { TESTIMONIALS } from "@/lib/data/testimonials";
 import HeroCountdown from "@/components/landing/HeroCountdown";
 
 export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulator, onTermini, trialDismissed, onStartTrial }) {
@@ -25,10 +24,6 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
               <div className="badge b-gold" style={{animation:"badge-pop .6s ease both"}}>
                 <span style={{animation:"pulse 2s ease-in-out infinite"}}>●</span>
                 Maturiraj.hr · AI-powered priprema
-              </div>
-              <div style={{display:"flex",alignItems:"center",gap:5,padding:"3px 10px",borderRadius:99,background:"rgba(62,207,110,.08)",border:"1px solid rgba(62,207,110,.2)"}}>
-                <div className="social-proof-dot"/>
-                <span style={{fontSize:11,fontWeight:600,color:"var(--green)"}}>aktivno danas</span>
               </div>
             </div>
 
@@ -59,8 +54,8 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
                 <button onClick={onStartTrial} className="hero-trial-btn">
                   <span style={{fontSize:16}}>🎁</span>
                   <div style={{textAlign:"left"}}>
-                    <div style={{fontSize:13,fontWeight:700,color:"var(--green)"}}>3 dana Pro plana besplatno</div>
-                    <div style={{fontSize:11,color:"var(--muted)"}}>Bez kartice · Otkaži kad hoćeš</div>
+                    <div style={{fontSize:13,fontWeight:700,color:"var(--green)"}}>Isprobaj Discere ispite</div>
+                    <div style={{fontSize:11,color:"var(--muted)"}}>Besplatno uz prijavu · s timerom</div>
                   </div>
                   <span style={{color:"var(--green)",fontSize:14,marginLeft:4}}>→</span>
                 </button>
@@ -73,19 +68,6 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
                   <span style={{color:"var(--green)",fontWeight:700,fontSize:13}}>{ico}</span>{txt}
                 </div>
               ))}
-            </div>
-
-            <div className="social-proof up" style={{animationDelay:".3s"}}>
-              <div className="sp-avatars">
-                {TESTIMONIALS.map((t, i) => (
-                  <div key={i} className="sp-avatar" style={{background:`${t.color}20`,color:t.color}}>{t.init}</div>
-                ))}
-                <div className="sp-avatar" style={{background:"rgba(75,123,255,.15)",color:"var(--blue)",fontSize:9,fontWeight:900}}>+</div>
-              </div>
-              <div className="sp-text">
-                <strong>247 učenika</strong> aktivno danas<br/>
-                <span style={{fontSize:11}}>★★★★★ prosječna ocjena 4.9/5</span>
-              </div>
             </div>
 
             <div className="up" style={{animationDelay:".36s",display:"flex",gap:6,marginTop:18,flexWrap:"wrap"}}>
@@ -105,7 +87,7 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
 
             {/* Card 1 — Kalkulator */}
             <div className="hero-card c1">
-              <div className="hero-card-label">🎯 Kalkulator bodova · live preview</div>
+              <div className="hero-card-label">🎯 Kalkulator bodova · primjer izračuna</div>
               <div style={{display:"flex",alignItems:"flex-end",gap:8,marginBottom:4}}>
                 <div className="hero-card-score">724</div>
                 <div style={{fontSize:12,color:"var(--muted)",marginBottom:8,fontWeight:500}}>/ 1000 bod</div>
@@ -141,7 +123,7 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
 
             {/* Card 2 — AI Profesor */}
             <div className="hero-card c2">
-              <div className="hero-card-label">🤖 AI Profesor · odgovor za 2s</div>
+              <div className="hero-card-label">🤖 AI Profesor · primjer razgovora</div>
               <div style={{display:"flex",flexDirection:"column",gap:6}}>
                 <div style={{alignSelf:"flex-end",background:"rgba(75,123,255,.15)",border:"1px solid rgba(75,123,255,.22)",borderRadius:"10px 10px 2px 10px",padding:"7px 10px",fontSize:12,maxWidth:"80%"}}>
                   Objasni mi derivaciju složene funkcije
@@ -149,15 +131,6 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
                 <div style={{alignSelf:"flex-start",background:"var(--s2)",border:"1px solid var(--bdr)",borderRadius:"10px 10px 10px 2px",padding:"7px 10px",fontSize:12,maxWidth:"90%",color:"var(--muted)",lineHeight:1.5}}>
                   Koristimo <strong style={{color:"var(--text)"}}>pravilo lanca</strong>: (f∘g)′ = f′(g(x)) · g′(x). Na primjeru sin(x²)...
                 </div>
-              </div>
-            </div>
-
-            {/* Notification */}
-            <div className="hero-notify">
-              <span style={{fontSize:16}}>🎓</span>
-              <div>
-                <div style={{fontSize:11,fontWeight:700,color:"var(--green)"}}>Lucija M. upravo upisala FER</div>
-                <div style={{fontSize:10,color:"var(--muted)"}}>Nakon 3 tjedna uz Maturiraj.hr · Split → Zagreb</div>
               </div>
             </div>
 

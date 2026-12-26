@@ -30,7 +30,7 @@ export default function CTA({ onSkripte, onPlan }) {
                 </span>
               </h2>
               <p style={{color:"var(--muted)",fontSize:15,lineHeight:1.78,maxWidth:440,marginBottom:28}}>
-                Skripte su besplatne za sve. Discere arhiva i AI profesor od <strong style={{color:"var(--text)"}}>9,99 €/mj</strong> — manje od jednog sata privatnih priprema.
+                Skripte su besplatne za sve. Discere arhiva i AI profesor od <strong style={{color:"var(--text)"}}>9,99 €/mj</strong>.
               </p>
               <div style={{display:"flex",flexWrap:"wrap",gap:16}}>
                 {[["✓","Otkaži kad hoćeš"],["✓","GDPR zaštita"],["✓","HR + BiH podrška"],["✓","Pristup odmah"]].map(([ic,t]) => (
@@ -60,26 +60,6 @@ export default function CTA({ onSkripte, onPlan }) {
                   <span style={{color:"var(--green)"}}>Uštedi 25% godišnjom pretplatom</span>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Bottom social proof */}
-          <div style={{position:"relative",zIndex:1,marginTop:44,paddingTop:28,borderTop:"1px solid rgba(255,255,255,.05)",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:16}}>
-            <div style={{display:"flex",alignItems:"center"}}>
-              {[{c:"#818cf8",i:"L"},{c:"#3ecf6e",i:"M"},{c:"#f87171",i:"A"},{c:"#fbbf24",i:"L"},{c:"#2dcfbe",i:"S"}].map((av,i) => (
-                <div key={i} style={{width:28,height:28,borderRadius:"50%",background:`${av.c}18`,border:`2px solid var(--bg)`,marginLeft:i?-8:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,color:av.c}}>{av.i}</div>
-              ))}
-              <div style={{marginLeft:10,fontSize:13,color:"var(--muted)"}}>
-                <strong style={{color:"var(--text)"}}>2.400+</strong> učenika do sad
-              </div>
-            </div>
-            <div style={{display:"flex",gap:20,flexWrap:"wrap"}}>
-              {[["★ 4.9/5","ocjena"],["92%","upisalo željeni faks"],["2010–2026","Discere arhiva"]].map(([n,l]) => (
-                <div key={l} style={{textAlign:"right"}}>
-                  <div style={{fontFamily:"var(--fh)",fontSize:16,fontWeight:900}}>{n}</div>
-                  <div style={{fontSize:10,color:"var(--muted)"}}>{l}</div>
-                </div>
-              ))}
             </div>
           </div>
 

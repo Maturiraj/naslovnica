@@ -54,7 +54,7 @@ export default function Funkcije() {
               Svi zadaci s državnih matura od 2010. do danas. Ispiti s timerom besplatni su za prijavljene, a riješeni odgovori i filtri dolaze uz Standard.
             </p>
             <div style={{display:"flex",gap:16}}>
-              {[["24","predmeta"],["2010","–2026"],["100%","odgovora"]].map(([n,l]) => (
+              {[["24","predmeta"],["2010","–2026"]].map(([n,l]) => (
                 <div key={l}>
                   <div style={{fontFamily:"var(--fh)",fontSize:20,fontWeight:900,color:"var(--orange)",lineHeight:1}}>{n}</div>
                   <div style={{fontSize:10,color:"var(--muted)",marginTop:3}}>{l}</div>

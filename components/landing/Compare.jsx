@@ -10,7 +10,7 @@ export default function Compare({ onPlan }) {
           <div className="eye" style={{marginBottom:11}}>Usporedba</div>
           <h2 className="d2">Maturiraj.hr vs klasične pripreme</h2>
           <p style={{color:"var(--muted)",fontSize:15,marginTop:14,maxWidth:460,margin:"14px auto 0",lineHeight:1.75}}>
-            Iste informacije — dostupne 24/7, bez putovanja, za 10× manju cijenu.
+            Gradivo i vježba dostupni su ti kad god želiš, bez putovanja.
           </p>
         </div>
 
@@ -34,17 +34,13 @@ export default function Compare({ onPlan }) {
                 <span style={{fontSize:13,color:"var(--muted)",marginBottom:6}}>/mj</span>
               </div>
               <div style={{fontSize:12,color:"var(--muted)"}}>ili 7,49 €/mj godišnje · otkaži kad hoćeš</div>
-              <div style={{marginTop:12,display:"inline-flex",alignItems:"center",gap:6,padding:"5px 11px",borderRadius:99,background:"rgba(62,207,110,.08)",border:"1px solid rgba(62,207,110,.2)"}}>
-                <span style={{color:"var(--green)",fontSize:11,fontWeight:700}}>✓</span>
-                <span style={{fontSize:11,color:"var(--green)",fontWeight:600}}>Uštedi 89–390 € godišnje vs klasične</span>
-              </div>
             </div>
 
             <div style={{display:"flex",flexDirection:"column",gap:7,position:"relative"}}>
               {[
                 {t:"Besplatne skripte",        sub:"24 predmeta · odmah · bez registracije", c:"var(--green)", ic:"📖", hi:false},
                 {t:"Discere arhiva 2010.–2026.",sub:"Svi zadaci, riješeni odgovori, filtri",  c:"var(--gold)",  ic:"⭐", hi:false},
-                {t:"AI Profesor 24/7",          sub:"Odgovor za 2s · na hrvatskom",           c:"var(--blue)",  ic:"🤖", hi:true},
+                {t:"AI Profesor 24/7",          sub:"Pitanja o gradivu na hrvatskom · Pro plan",           c:"var(--blue)",  ic:"🤖", hi:true},
                 {t:"Prijemni ispiti",           sub:"MEF, FER, Pravni, AFZ, EFZG, SFZG",     c:"#fb923c",      ic:"🏛", hi:false},
                 {t:"Roditeljski uvid",     sub:"Napredak u realnom vremenu",             c:"#a78bfa",      ic:"📊", hi:false},
                 {t:"Praćenje po temama",        sub:"Vidi točno gdje si najslabiji",          c:"var(--teal)",  ic:"🎯", hi:false},
@@ -85,9 +81,9 @@ export default function Compare({ onPlan }) {
                 <span style={{fontFamily:"var(--fh)",fontSize:19,fontWeight:900,color:"var(--muted)",letterSpacing:"-.02em"}}>Klasične pripreme</span>
               </div>
               <div style={{display:"flex",alignItems:"flex-end",gap:6,marginBottom:4}}>
-                <span className="cmp-price-big" style={{fontFamily:"var(--fh)",fontSize:38,fontWeight:900,lineHeight:1,color:"var(--muted)"}}>150–400 €</span>
+                <span className="cmp-price-big" style={{fontFamily:"var(--fh)",fontSize:38,fontWeight:900,lineHeight:1,color:"var(--muted)"}}>Po tečaju</span>
               </div>
-              <div style={{fontSize:12,color:"var(--muted)",opacity:.7}}>po predmetu · fiksni termini · fizički dolazak</div>
+              <div style={{fontSize:12,color:"var(--muted)",opacity:.7}}>cijena ovisi o pružatelju · fiksni termini</div>
             </div>
 
             <div style={{display:"flex",flexDirection:"column",gap:7}}>
@@ -119,11 +115,6 @@ export default function Compare({ onPlan }) {
               ))}
             </div>
 
-            <div style={{marginTop:22,padding:"13px 14px",borderRadius:11,background:"rgba(248,113,113,.04)",border:"1px solid rgba(248,113,113,.1)",fontSize:12,color:"rgba(248,113,113,.65)",lineHeight:1.65}}>
-              Za tipična <strong style={{color:"rgba(248,113,113,.8)"}}>3 predmeta</strong> godišnje to je ukupno:<br/>
-              <strong style={{color:"rgba(248,113,113,.85)",fontFamily:"var(--fh)",fontSize:20}}>450 – 1.200 €</strong>
-              <span style={{fontSize:11,opacity:.7}}> · samo za nastavu</span>
-            </div>
           </div>
         </div>
 
@@ -131,7 +122,7 @@ export default function Compare({ onPlan }) {
         <div className="reveal reveal-up" style={{maxWidth:920,margin:"20px auto 0",padding:"16px 24px",borderRadius:14,background:"rgba(75,123,255,.05)",border:"1px solid rgba(75,123,255,.12)",display:"flex",alignItems:"center",gap:16,flexWrap:"wrap"}}>
           <span style={{fontSize:18}}>💡</span>
           <p style={{fontSize:13,color:"var(--muted)",flex:1,lineHeight:1.65,minWidth:200}}>
-            Maturiraj.hr <strong style={{color:"var(--text)"}}>ne zamjenjuje</strong> profesionalne pripreme — <strong style={{color:"var(--text)"}}>nadopunjuje ih</strong>. Gradivo uvijek imaš pri ruci, 24/7, za cijenu jedne kave tjedno.
+            Maturiraj.hr <strong style={{color:"var(--text)"}}>ne zamjenjuje</strong> profesionalne pripreme — <strong style={{color:"var(--text)"}}>nadopunjuje ih</strong>. Gradivo uvijek imaš pri ruci, i možeš učiti vlastitim tempom.
           </p>
           <button className="btn bp btn-sm" onClick={onPlan} style={{flexShrink:0}}>Počni besplatno →</button>
         </div>
