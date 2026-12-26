@@ -40,7 +40,7 @@ const PLANS = [
     tagline:"Bez računa ili uz besplatni račun.",
     feats:[
       {ok:true,  t:"Bez računa: cijelo prvo poglavlje skripte svakog predmeta"},
-      {ok:true,  t:"Bez računa: jedan ispit po predmetu (najnoviji ljetni rok)"},
+      {ok:true,  t:"Bez računa: probni ispit iz hrvatskog, matematike, engleskog i sociologije (ljetni rok 2025.)"},
       {ok:true,  t:`Uz račun: sve skripte za ${SUBJECTS.length} predmeta u cijelosti`},
       {ok:true,  t:"Uz račun: svi službeni ispiti uz ocjenu i službene odgovore"},
       {ok:true,  t:"Uz račun: prva 3 pitanja vježbanja"},

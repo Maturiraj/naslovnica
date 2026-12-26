@@ -54,8 +54,8 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
                 <button onClick={onStartTrial} className="hero-trial-btn">
                   <span style={{fontSize:16}}>🎁</span>
                   <div style={{textAlign:"left"}}>
-                    <div style={{fontSize:13,fontWeight:700,color:"var(--green)"}}>Isprobaj Discere ispite</div>
-                    <div style={{fontSize:11,color:"var(--muted)"}}>Besplatno uz prijavu · s timerom</div>
+                    <div style={{fontSize:13,fontWeight:700,color:"var(--green)"}}>Isprobaj ispit bez računa</div>
+                    <div style={{fontSize:11,color:"var(--muted)"}}>HR, MAT, ENG i SOC · ljetni rok 2025.</div>
                   </div>
                   <span style={{color:"var(--green)",fontSize:14,marginLeft:4}}>→</span>
                 </button>
