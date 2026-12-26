@@ -7,7 +7,13 @@ import {
   SUBJECTS_UMJETNOST,
   SUBJECTS_KLASICNI,
 } from "@/lib/data/subjects";
-import { FAKULTETI } from "@/lib/data/fakulteti";
+
+// Samo dva primjera. Puni popis (lib/data/fakulteti) ne uvozi se ovdje,
+// da ne bi cijeli stigao u preglednik.
+const PRIMJERI = [
+  {id:"mef", short:"MEF", sym:"🩺", color:"#34d399", predmeti:["Biologija","Kemija","Fizika"]},
+  {id:"fer", short:"FER", sym:"⚡", color:"#818cf8", predmeti:["Matematika A","Fizika"]},
+];
 
 const GRUPE = [
   {label:"Obvezni",                  items:SUBJECTS_OBVEZNI},
@@ -62,13 +68,13 @@ export default function PredmetiPrijemni({ onSkripte, onPrijemni }) {
           {/* Desno — fakulteti */}
           <div>
             <div className="eye" style={{marginBottom:10}}>Prijemni ispiti</div>
-            <h2 className="d2" style={{marginBottom:7}}>{FAKULTETI.length} studija</h2>
+            <h2 className="d2" style={{marginBottom:7}}>Studiji</h2>
             <p style={{color:"var(--muted)",fontSize:14,lineHeight:1.78,marginBottom:26}}>
-              Gradivo, format ispita i Discere arhiva za svaki fakultet posebno.
+              Dva primjera. Ostale studije pronađi na stranici prijemnih ispita.
             </p>
 
             <div style={{display:"flex",flexDirection:"column",gap:7}}>
-              {FAKULTETI.map(f => (
+              {PRIMJERI.map(f => (
                 <div key={f.id} onClick={onPrijemni}
                   style={{display:"flex",alignItems:"center",gap:11,padding:"11px 14px",borderRadius:12,border:`1px solid ${f.color}20`,background:"var(--bg)",cursor:"pointer",transition:"all .18s"}}
                   onMouseEnter={e => {
