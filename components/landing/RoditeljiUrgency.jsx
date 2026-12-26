@@ -1,9 +1,11 @@
 "use client";
 
 import { isParentPortalEnabled } from "@/lib/config/featureFlags";
+import { sljedeciRok } from "@/components/landing/rok";
 
 export default function RoditeljiUrgency({ onRoditelji, onPlan, onSkripte }) {
   const parentPortalEnabled = isParentPortalEnabled();
+  const rok = sljedeciRok();
   return (
     <section style={{background:"var(--bg)",borderTop:"1px solid var(--bdr)",padding:"96px 0",overflow:"hidden",position:"relative"}}>
       <div style={{position:"absolute",top:"30%",left:"-5%",width:500,height:500,background:"radial-gradient(circle,rgba(233,180,70,.06),transparent 65%)",pointerEvents:"none"}}/>
@@ -94,7 +96,7 @@ export default function RoditeljiUrgency({ onRoditelji, onPlan, onSkripte }) {
                 ⏰ Matura se ne čeka
               </div>
               <h2 className="d3" style={{marginBottom:12}}>
-                Ljetni rok počinje <span style={{color:"#f87171"}}>1. lipnja 2026.</span>
+                {rok ? <>Sljedeći rok počinje <span style={{color:"#f87171"}}>{rok.datum}</span></> : "Pripremi se na vrijeme"}
               </h2>
               <p style={{color:"var(--muted)",fontSize:15,lineHeight:1.75,maxWidth:520,margin:"0 auto 32px"}}>
                 Svaki tjedan bez pripreme je tjedan koji ne možeš vratiti. Kreni na vrijeme i rasporedi gradivo po tjednima.
