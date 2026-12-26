@@ -1,5 +1,6 @@
 "use client";
 import { COMPARE } from "@/lib/data/compare";
+import { PLANS } from "@/lib/billing/plans";
 
 export default function Compare({ onPlan }) {
   return (
@@ -30,10 +31,10 @@ export default function Compare({ onPlan }) {
                 <div className="badge b-green" style={{fontSize:10}}>Preporučujemo</div>
               </div>
               <div style={{display:"flex",alignItems:"flex-end",gap:6,marginBottom:4}}>
-                <span className="cmp-price-big" style={{fontFamily:"var(--fh)",fontSize:38,fontWeight:900,lineHeight:1,background:"linear-gradient(135deg,var(--blue),var(--violet))",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>9,99 €</span>
+                <span className="cmp-price-big" style={{fontFamily:"var(--fh)",fontSize:38,fontWeight:900,lineHeight:1,background:"linear-gradient(135deg,var(--blue),var(--violet))",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>{PLANS.starter.priceEur.toFixed(2).replace(".", ",")} €</span>
                 <span style={{fontSize:13,color:"var(--muted)",marginBottom:6}}>/mj</span>
               </div>
-              <div style={{fontSize:12,color:"var(--muted)"}}>ili 7,49 €/mj godišnje · otkaži kad hoćeš</div>
+              <div style={{fontSize:12,color:"var(--muted)"}}>{PLANS.starter.name} · otkaži kad hoćeš</div>
             </div>
 
             <div style={{display:"flex",flexDirection:"column",gap:7,position:"relative"}}>

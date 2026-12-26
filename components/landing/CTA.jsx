@@ -1,5 +1,6 @@
 "use client";
 
+import { PLANS } from "@/lib/billing/plans";
 export default function CTA({ onSkripte, onPlan }) {
   return (
     <section className="sec" style={{position:"relative",overflow:"hidden"}}>
@@ -30,7 +31,7 @@ export default function CTA({ onSkripte, onPlan }) {
                 </span>
               </h2>
               <p style={{color:"var(--muted)",fontSize:15,lineHeight:1.78,maxWidth:440,marginBottom:28}}>
-                Skripte su besplatne za sve. Discere arhiva i AI profesor od <strong style={{color:"var(--text)"}}>9,99 €/mj</strong>.
+                Skripte su besplatne za sve. Discere arhiva i AI profesor od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
               </p>
               <div style={{display:"flex",flexWrap:"wrap",gap:16}}>
                 {[["✓","Otkaži kad hoćeš"],["✓","GDPR zaštita"],["✓","HR + BiH podrška"],["✓","Pristup odmah"]].map(([ic,t]) => (
@@ -56,8 +57,7 @@ export default function CTA({ onSkripte, onPlan }) {
               </button>
               <div style={{borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:16}}>
                 <div style={{fontSize:11,color:"var(--muted)",textAlign:"center",lineHeight:1.7}}>
-                  Standard od <strong style={{color:"var(--text)"}}>9,99 €/mj</strong> · Pro od <strong style={{color:"var(--text)"}}>19,99 €/mj</strong><br/>
-                  <span style={{color:"var(--green)"}}>Uštedi 25% godišnjom pretplatom</span>
+                  {PLANS.starter.name} <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong> · {PLANS.pro.name} <strong style={{color:"var(--text)"}}>{PLANS.pro.priceLabel}</strong>
                 </div>
               </div>
             </div>
