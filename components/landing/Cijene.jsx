@@ -5,12 +5,17 @@ import {
   CHECKOUT_UI_LIVE,
   CHECKOUT_UNAVAILABLE_COPY,
 } from "@/lib/billing/checkoutPlans";
+import { getPrice } from "@/lib/billing/plans";
+
+const STANDARD = getPrice("starter");
+const PRO = getPrice("pro");
+const PRO_GOD = getPrice("pro", "yearly");
 
 // Align with /api/checkout allowlist: starter | pro | pro_god.
 // 3mj / 6mj / Starter-god are NOT purchasable — do not offer them.
 const BILLING_OPTIONS = [
   { id:"mj",  label:"Mjesečno", badge:null,   desc:"naplata svaki mjesec" },
-  { id:"god", label:"Godišnje", badge:"−50%", desc:"godišnja pretplata · samo Pro (pro_god)" },
+  { id:"god", label:"Godišnje", badge:`−${PRO_GOD.savingsPercent}%`, desc:"godišnja pretplata · samo Pro (pro_god)" },
 ];
 
 const PLANS = [
@@ -34,7 +39,7 @@ const PLANS = [
   },
   {
     id:"starter", name:"Standard", tag:null,
-    prices:{ mj:"9,99", god:"9,99" },
+    prices:{ mj:STANDARD.perMonth, god:STANDARD.perMonth },
     totals:{ mj:null, god:null },
     per:"/mj",
     accent:"var(--orange)", accentD:"rgba(255,107,43,.08)", accentBdr:"rgba(255,107,43,.22)",
@@ -56,8 +61,8 @@ const PLANS = [
   },
   {
     id:"pro", name:"Pro", tag:"Najpopularnije",
-    prices:{ mj:"19,99", god:"9,99" },
-    totals:{ mj:null, god:"119,88" },
+    prices:{ mj:PRO.perMonth, god:PRO_GOD.perMonth },
+    totals:{ mj:null, god:PRO_GOD.total },
     per:"/mj",
     hi:true,
     accent:"var(--blue)", accentD:"var(--blue-d)", accentBdr:"rgba(75,123,255,.35)",
