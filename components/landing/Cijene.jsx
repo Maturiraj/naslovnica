@@ -15,7 +15,7 @@ const PRO_GOD = getPrice("pro", "yearly");
 // 3mj / 6mj / Starter-god are NOT purchasable — do not offer them.
 const BILLING_OPTIONS = [
   { id:"mj",  label:"Mjesečno", badge:null,   desc:"naplata svaki mjesec" },
-  { id:"god", label:"Godišnje", badge:`−${PRO_GOD.savingsPercent}%`, desc:"godišnja pretplata · samo Pro (pro_god)" },
+  { id:"god", label:"Godišnje", badge:PRO_GOD.savingsPercent > 0 ? `−${PRO_GOD.savingsPercent}%` : null, desc:"godišnja pretplata · samo Pro (pro_god)" },
 ];
 
 const PLANS = [
