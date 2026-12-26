@@ -31,7 +31,7 @@ export default function CTA({ onSkripte, onPlan }) {
                 </span>
               </h2>
               <p style={{color:"var(--muted)",fontSize:15,lineHeight:1.78,maxWidth:440,marginBottom:28}}>
-                Skripte su besplatne za sve. Discere arhiva i AI profesor od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
+                Skripte su besplatne za sve. Objašnjenja, dodatni zadaci i plan od <strong style={{color:"var(--text)"}}>{PLANS.starter.priceLabel}</strong>.
               </p>
               <div style={{display:"flex",flexWrap:"wrap",gap:16}}>
                 {[["✓","Otkaži kad hoćeš"],["✓","GDPR zaštita"],["✓","HR + BiH podrška"],["✓","Pristup odmah"]].map(([ic,t]) => (
