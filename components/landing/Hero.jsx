@@ -75,7 +75,7 @@ export default function Hero({ onSkripte, onPlan, onChat, onPrijemni, onKalkulat
                 {l:"🤖 AI Profesor",  a:onChat},
                 {l:"🏛 Prijemni",     a:onPrijemni},
                 {l:"🎯 Kalkulator",   a:onKalkulator},
-                {l:"📅 Termini 2026.",a:onTermini},
+                {l:"📅 Ispitni termini",a:onTermini},
               ].map(({l, a}) => (
                 <button key={l} className="btn bgh btn-sm" style={{borderRadius:99,fontSize:12}} onClick={a}>{l}</button>
               ))}
