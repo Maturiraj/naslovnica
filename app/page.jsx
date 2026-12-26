@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 import HeroCountdown from "@/components/landing/HeroCountdown";
 import Footer from "@/components/layout/Footer";
-import { useClientState } from "@/lib/hooks/useClientState";
 import Hero from "@/components/landing/Hero";
 import KakoFunkcionira from "@/components/landing/KakoFunkcionira";
 import Funkcije from "@/components/landing/Funkcije";
@@ -17,11 +16,8 @@ import RoditeljiUrgency from "@/components/landing/RoditeljiUrgency";
 import Cijene from "@/components/landing/Cijene";
 import FAQ from "@/components/landing/FAQ";
 import CTA from "@/components/landing/CTA";
-import TrialPopup from "@/components/shared/TrialPopup";
-import TrialBanner from "@/components/shared/TrialBanner";
 
 const INTRO_SEEN = "maturiraj_intro_seen";
-const TRIAL_DISMISSED = "maturiraj_trial_dismissed";
 
 function readPreference(key, fallback = null) {
   try {
@@ -48,28 +44,7 @@ function clearIntroRequest() {
 export default function Page() {
   const [introRequested, setIntroRequested] = useState(false);
   const [IntroScreen, setIntroScreen] = useState(null);
-  const [trial, setTrial] = useClientState(() => readPreference(TRIAL_DISMISSED) ? "dismissed" : "banner", "initial");
-  const trialDismissed = trial === "dismissed";
-  const trialOffered = trial === "banner" || trial === "popup";
   const showIntro = introRequested && IntroScreen !== null;
-
-  useEffect(() => {
-    if (!trialOffered) return;
-    const timer = window.setTimeout(() => {
-      setTrial(current => current === "banner" ? "popup" : current);
-    }, 30000);
-    return () => window.clearTimeout(timer);
-  }, [trialOffered, setTrial]);
-
-  function trialDismiss() {
-    setTrial("dismissed");
-    savePreference(TRIAL_DISMISSED, "1");
-  }
-
-  function startTrial() {
-    trialDismiss();
-    window.location.href = "/discere";
-  }
 
   useEffect(() => {
     if (showIntro) {
@@ -158,14 +133,6 @@ export default function Page() {
   return (
     <>
       {skipIntro}
-      {trial === "popup" && (
-        <TrialPopup onStart={startTrial} onDismiss={trialDismiss} />
-      )}
-
-      {trialOffered && (
-        <TrialBanner onStart={startTrial} onDismiss={trialDismiss} />
-      )}
-
       <HeroCountdown />
 
       <Hero
@@ -175,8 +142,7 @@ export default function Page() {
         onPrijemni={() => (window.location.href = "/prijemni")}
         onKalkulator={() => (window.location.href = "/kalkulator")}
         onTermini={() => (window.location.href = "/termini")}
-        trialDismissed={trialDismissed}
-        onStartTrial={startTrial}
+        onStartTrial={() => (window.location.href = "/discere")}
       />
 
       <KakoFunkcionira />
